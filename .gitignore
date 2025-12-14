@@ -51,3 +51,12 @@ TODO
 /tests/blackbox/server-log-*
 /tests/blackbox/sequencer-data.json
 /packages/extensions-sdk/temp-extension-*/
+.gemini/commands/speckit.analyze.toml
+.gemini/commands/speckit.checklist.toml
+.gemini/commands/speckit.clarify.toml
+.gemini/commands/speckit.constitution.toml
+.gemini/commands/speckit.implement.toml
+.gemini/commands/speckit.plan.toml
+.gemini/commands/speckit.specify.toml
+.gemini/commands/speckit.tasks.toml
+.gemini/commands/speckit.taskstoissues.toml

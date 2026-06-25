@@ -22,7 +22,7 @@ export default typescriptEslint.config(
 
 	// Ignored files
 	{
-		ignores: ['**/dist/', 'packages/extensions-sdk/templates/', 'api/extensions/'],
+		ignores: ['**/dist/', '**/node_modules/', '**/coverage/', 'packages/extensions-sdk/templates/', 'api/extensions/'],
 	},
 
 	// Enable recommended rules for JS files

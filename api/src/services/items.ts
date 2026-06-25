@@ -108,14 +108,13 @@ export class ItemsService<Item extends AnyItem = AnyItem, Collection extends str
 		const readQuery = cloneDeep(query);
 		readQuery.fields = [primaryKeyField];
 
-		// Allow unauthenticated access
+		// We use a clean ItemsService to bypass any authorization rules. The permissions are checked
+		// in the method that calls this function
 		const itemsService = new ItemsService(this.collection, {
 			knex: this.knex,
 			schema: this.schema,
 		});
 
-		// We read the IDs of the items based on the query, and then run `updateMany`. `updateMany` does it's own
-		// permissions check for the keys, so we don't have to make this an authenticated read
 		const items = await itemsService.readByQuery(readQuery);
 		return items.map((item: AnyItem) => item[primaryKeyField]).filter((pk) => pk);
 	}
@@ -124,6 +123,10 @@ export class ItemsService<Item extends AnyItem = AnyItem, Collection extends str
 	 * Create a single new item.
 	 */
 	async createOne(data: Partial<Item>, opts: MutationOptions = {}): Promise<PrimaryKey> {
+		if (this.accountability?.tenant && !isSystemCollection(this.collection)) {
+			data.tenant_id = this.accountability.tenant;
+		}
+
 		if (!opts.mutationTracker) opts.mutationTracker = this.createMutationTracker();
 
 		if (!opts.bypassLimits) {
@@ -494,6 +497,11 @@ export class ItemsService<Item extends AnyItem = AnyItem, Collection extends str
 	 * Get items by query.
 	 */
 	async readByQuery(query: Query, opts?: QueryOptions): Promise<Item[]> {
+		if (this.accountability?.tenant && !isSystemCollection(this.collection)) {
+			const tenantFilter = { tenant_id: { _eq: this.accountability.tenant } };
+			query.filter = query.filter ? { _and: [query.filter, tenantFilter] } : tenantFilter;
+		}
+
 		const updatedQuery =
 			opts?.emitEvents !== false
 				? await emitter.emitFilter(
@@ -704,6 +712,14 @@ export class ItemsService<Item extends AnyItem = AnyItem, Collection extends str
 	 * Update many items by primary key, setting all items to the same change.
 	 */
 	async updateMany(keys: PrimaryKey[], data: Partial<Item>, opts: MutationOptions = {}): Promise<PrimaryKey[]> {
+		if (this.accountability?.tenant && !isSystemCollection(this.collection)) {
+			const allowedKeys = await this.getKeysByQuery({ filter: { id: { _in: keys } } });
+
+			if (allowedKeys.length !== keys.length) {
+				throw new ForbiddenError();
+			}
+		}
+
 		if (!opts.mutationTracker) opts.mutationTracker = this.createMutationTracker();
 
 		if (!opts.bypassLimits) {
@@ -1058,6 +1074,14 @@ export class ItemsService<Item extends AnyItem = AnyItem, Collection extends str
 	 * Delete multiple items by primary key.
 	 */
 	async deleteMany(keys: PrimaryKey[], opts: MutationOptions = {}): Promise<PrimaryKey[]> {
+		if (this.accountability?.tenant && !isSystemCollection(this.collection)) {
+			const allowedKeys = await this.getKeysByQuery({ filter: { id: { _in: keys } } });
+
+			if (allowedKeys.length !== keys.length) {
+				throw new ForbiddenError();
+			}
+		}
+
 		if (!opts.mutationTracker) opts.mutationTracker = this.createMutationTracker();
 
 		if (!opts.bypassLimits) {

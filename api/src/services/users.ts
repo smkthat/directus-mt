@@ -181,6 +181,17 @@ export class UsersService extends ItemsService {
 		}
 	}
 
+	override async readByQuery(query: Query, opts?: MutationOptions): Promise<Item[]> {
+		if (this.accountability?.tenant) {
+			query.filter = {
+				...query.filter,
+				tenant_id: { _eq: this.accountability.tenant },
+			};
+		}
+
+		return await super.readByQuery(query, opts);
+	}
+
 	/**
 	 * Create a new user
 	 */

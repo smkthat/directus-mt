@@ -50,12 +50,9 @@ export default defineConfig({
 		vueDevtools(),
 	],
 	define: {
-		__VUE_I18N_LEGACY_API__: false,
-	},
-	resolve: {
-		alias: [{ find: '@', replacement: path.resolve(__dirname, 'src') }],
-	},
-	base: process.env.NODE_ENV === 'production' ? '' : '/admin',
+				__VUE_I18N_LEGACY_API__: false,
+			},
+		    			base: process.env.NODE_ENV === 'production' ? '' : '/admin',
 	...(!process.env.HISTOIRE && {
 		server: {
 			port: 8080,
@@ -74,16 +71,35 @@ export default defineConfig({
 			},
 		},
 	}),
-	test: {
-		environment: 'happy-dom',
-		deps: {
-			optimizer: {
-				web: {
-					exclude: ['pinia', 'url'],
+			test: {
+				environment: 'happy-dom',
+				deps: {
+					optimizer: {
+						web: {
+							exclude: ['pinia', 'url'],
+						},
+					},
+					inline: [/@directus\/.*/], // Возвращаем inline
+				},
+				alias: { // All aliases, including @directus/* pointing to src
+					'@': path.resolve(__dirname, 'src'),
+					'@/__utils__': path.resolve(__dirname, 'src/__utils__'),
+					'@directus/composables': path.resolve(__dirname, '../packages/composables/src'), // POINT TO SRC
+					'@directus/constants': path.resolve(__dirname, '../packages/constants/src'), // POINT TO SRC
+					'@directus/errors': path.resolve(__dirname, '../packages/errors/src'), // POINT TO SRC
+					'@directus/extensions': path.resolve(__dirname, '../packages/extensions/src'), // POINT TO SRC
+					'@directus/extensions-registry': path.resolve(__dirname, '../packages/extensions-registry/src'), // POINT TO SRC
+					'@directus/extensions-sdk': path.resolve(__dirname, '../packages/extensions-sdk/src') ,// POINT TO SRC
+					'@directus/format-title': path.resolve(__dirname, '../packages/format-title/src'), // POINT TO SRC
+					'@directus/sdk': path.resolve(__dirname, '../sdk/src'), // POINT TO SRC
+					'@directus/stores': path.resolve(__dirname, '../packages/stores/src'), // POINT TO SRC
+					'@directus/system-data': path.resolve(__dirname, '../packages/system-data/src'), // POINT TO SRC
+					'@directus/themes': path.resolve(__dirname, '../packages/themes/src'), // POINT TO SRC
+					'@directus/types': path.resolve(__dirname, '../packages/types/src'), // POINT TO SRC
+					'@directus/utils': path.resolve(__dirname, '../packages/utils/src'), // POINT TO SRC
+					'@directus/validation': path.resolve(__dirname, '../packages/validation/src'), // POINT TO SRC
 				},
 			},
-		},
-	},
 });
 
 function getExtensionsRealPaths() {

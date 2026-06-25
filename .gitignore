@@ -21,6 +21,7 @@ coverage/
 # Logs
 npm-debug.log
 debug
+*.log
 .clinic
 
 # IDEs / Editors

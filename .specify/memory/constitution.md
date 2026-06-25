@@ -1,55 +1,78 @@
 <!--
-SYNC IMPACT REPORT
-- Version: 0.0.0 → 1.0.0
-- Added Sections:
-  - Core Principles
-  - Governance
-- Modified Principles:
-  - N/A (Initial Creation)
-- Removed Sections:
-  - SECTION_2_NAME
-  - SECTION_3_NAME
-- Template Updates:
-  - ⏳ .specify/templates/plan-template.md (Pending Update)
-  - ✅ .specify/templates/spec-template.md (No update needed)
-  - ✅ .specify/templates/tasks-template.md (No update needed)
-- TODOs:
-  - Set initial adoption date for RATIFICATION_DATE.
+ОТЧЕТ О ВЛИЯНИИ СИНХРОНИЗАЦИИ
+- Версия: 1.0.0 → 1.1.0
+- Добавленные разделы:
+  - Принцип VI: Качество и консистентность кода
+- Измененные принципы:
+  - Нет
+- Удаленные разделы:
+  - Нет
+- Обновления шаблонов:
+  - ✅ .specify/templates/plan-template.md (Обновлено)
+  - ✅ .specify/templates/spec-template.md (Обновление не требуется)
+  - ✅ .specify/templates/tasks-template.md (Обновление не требуется)
+- ЗАДАЧИ:
+  - Установить начальную дату принятия для RATIFICATION_DATE.
 -->
-# Directus Constitution
 
-## Core Principles
+# Конституция Directus
 
-### I. Unified Monorepo Architecture
-The Directus project is a full-stack TypeScript monorepo managed with pnpm workspaces. It consists of a core API (`api`), a user-facing App (`app`), a JavaScript SDK (`sdk`), and numerous supporting packages (`packages/*`). This unified structure promotes code sharing and consistency.
+## Основные принципы
 
-### II. Standardized Technology Stack
-All development must adhere to the prescribed technology stack to ensure consistency and maintainability.
-- **Primary Language:** TypeScript with strict type checking.
-- **Backend:** Node.js and Express.
-- **Frontend:** Vue.js.
-- **Database Layer:** Knex.js, supporting PostgreSQL, MySQL, MS SQL, OracleDB, and SQLite.
-- **Environment:** Node.js version 22 and PNPM version 10 or greater are strictly enforced.
+### I. Единая архитектура монорепозитория
 
-### III. Enforced Development Workflow
-A consistent workflow is mandatory for all contributions.
-- **Code Style:** All code MUST be formatted using Prettier (`pnpm format`).
-- **Linting:** All code MUST pass ESLint checks (`pnpm lint`).
-- **Testing:** New features and bug fixes MUST be accompanied by tests using Vitest.
-- **Branching:** All work must be done on feature branches (e.g., `feature/my-new-feature`).
+Проект Directus — это полностековый монорепозиторий TypeScript, управляемый с помощью pnpm workspaces. Он состоит из
+основного API (`api`), пользовательского приложения (`app`), JavaScript SDK (`sdk`) и множества вспомогательных пакетов
+(`packages/*`). Эта единая структура способствует совместному использованию кода и согласованности.
 
-### IV. Strict Commit and Versioning Standards
-Automated versioning and changelog generation rely on strict adherence to the following rules.
-- **Commit Messages:** All commit messages MUST follow the **Conventional Commits** specification.
-- **Changesets:** Any user-facing change requires a changeset to be generated via `pnpm changeset`. This is non-negotiable.
+### II. Стандартизированный технологический стек
 
-### V. Modular and Extensible Design
-The architecture prioritizes modularity and extensibility.
-- **Decoupling:** Packages within the monorepo should be as decoupled as possible.
-- **API Design:** Business logic must be encapsulated in service classes, which are then consumed by controllers.
-- **Extensibility:** New functionality should be designed as modular extensions where possible.
+Вся разработка должна соответствовать предписанному технологическому стеку для обеспечения согласованности и удобства
+сопровождения.
 
-## Governance
-This Constitution is the single source of truth for project principles and supersedes all other practices. All code reviews and contributions must verify compliance with this document. Amendments require a formal proposal, review, and an approved migration plan.
+- **Основной язык:** TypeScript со строгой проверкой типов.
+- **Бэкенд:** Node.js и Express.
+- **Фронтенд:** Vue.js.
+- **Слой базы данных:** Knex.js с поддержкой PostgreSQL, MySQL, MS SQL, OracleDB и SQLite.
+- **Окружение:** Строго обязательно использование Node.js версии 22 и PNPM версии 10 или выше.
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): Set initial adoption date. | **Last Amended**: 2025-12-14
+### III. Обязательный рабочий процесс разработки
+
+Для всех вкладов обязателен последовательный рабочий процесс.
+
+- **Стиль кода:** Весь код ДОЛЖЕН быть отформатирован с помощью Prettier (`pnpm format`).
+- **Линтинг:** Весь код ДОЛЖЕН проходить проверки ESLint (`pnpm lint`).
+- **Тестирование:** Новые функции и исправления ошибок ДОЛЖНЫ сопровождаться тестами с использованием Vitest.
+- **Ветвление:** Вся работа должна вестись в функциональных ветках (например, `feature/my-new-feature`).
+
+### IV. Строгие стандарты коммитов и версионирования
+
+Автоматическое версионирование и генерация журнала изменений зависят от строгого соблюдения следующих правил.
+
+- **Сообщения коммитов:** Все сообщения коммитов ДОЛЖНЫ соответствовать спецификации **Conventional Commits**.
+- **Changesets:** Любое изменение, затрагивающее публичный пакет, требует создания "changeset" с помощью команды
+  `pnpm changeset`. Это не подлежит обсуждению.
+
+### V. Модульный и расширяемый дизайн
+
+Архитектура отдает приоритет модульности и расширяемости.
+
+- **Разделение:** Пакеты в монорепозитории должны быть максимально независимы друг от друга.
+- **Дизайн API:** Бизнес-логика должна быть инкапсулирована в сервисных классах, которые затем используются
+  контроллерами.
+- **Расширяемость:** Новая функциональность должна проектироваться как модульные расширения, где это возможно.
+
+### VI. Качество и консистентность кода
+
+Весь код в проекте должен быть написан на TypeScript. Каждое изменение перед коммитом должно быть проверено с помощью
+форматеров (Prettier) и линтеров (ESLint), настроенных в `package.json`, для обеспечения единого стиля и предотвращения
+распространенных ошибок.
+
+## Управление
+
+Настоящая Конституция является единственным источником истины для принципов проекта и заменяет все другие практики. Все
+обзоры кода и вклады должны проверять соответствие этому документу. Поправки требуют официального предложения, обзора и
+утвержденного плана миграции.
+
+**Версия**: 1.1.0 | **Ратифицировано**: TODO(RATIFICATION_DATE): Установить начальную дату принятия. | **Последние
+поправки**: 2025-12-15

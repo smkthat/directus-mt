@@ -77,8 +77,8 @@ export class AuthenticationService {
 
 		const user = await this.knex
 			.select<
-				User & { tfa_secret: string | null }
-			>('id', 'first_name', 'last_name', 'email', 'password', 'status', 'role', 'tfa_secret', 'provider', 'external_identifier', 'auth_data')
+				User & { tfa_secret: string | null; tenant_id: string | null }
+			>('id', 'first_name', 'last_name', 'email', 'password', 'status', 'role', 'tfa_secret', 'provider', 'external_identifier', 'auth_data', 'tenant_id')
 			.from('directus_users')
 			.where('id', userId)
 			.first();
@@ -210,6 +210,7 @@ export class AuthenticationService {
 			role: user.role,
 			app_access: globalAccess.app,
 			admin_access: globalAccess.admin,
+			tenant_id: user.tenant_id,
 		};
 
 		// Add role-based enforcement to token payload for users who need to set up 2FA
@@ -324,6 +325,7 @@ export class AuthenticationService {
 				user_external_identifier: 'u.external_identifier',
 				user_auth_data: 'u.auth_data',
 				user_role: 'u.role',
+				user_tenant_id: 'u.tenant_id',
 				share_id: 'd.id',
 				share_start: 'd.date_start',
 				share_end: 'd.date_end',
@@ -392,6 +394,7 @@ export class AuthenticationService {
 			role: record.user_role,
 			app_access: globalAccess.app,
 			admin_access: globalAccess.admin,
+			tenant_id: record.user_tenant_id,
 		};
 
 		if (options?.session) {

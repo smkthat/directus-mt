@@ -26,7 +26,9 @@ export default async function run(database: Knex, direction: 'up' | 'down' | 'la
 
 	migrationFiles = migrationFiles.filter((file: string) => /^[0-9]+[A-Z]-[^.]+\.(?:js|ts)$/.test(file));
 
-	customMigrationFiles = customMigrationFiles.filter((file: string) => file.includes('-') && /\.(c|m)?js$/.test(file));
+	customMigrationFiles = customMigrationFiles.filter(
+		(file: string) => file.includes('-') && /\.(c|m)?(js|ts)$/.test(file),
+	);
 
 	const completedMigrations = await database.select<Migration[]>('*').from('directus_migrations').orderBy('version');
 

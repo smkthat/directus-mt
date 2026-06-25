@@ -44,6 +44,14 @@ $15/month.
 
 <br />
 
+## 🧑‍💻 Core Feature Guides
+
+Developer documentation for core features implemented in this repository.
+
+- [Multitenancy Architecture](./specs/001-core-multitenancy/quickstart.md)
+
+<br />
+
 ## ❤️ Contributing & Sponsoring
 
 Please read our [Contributing Guide](./contributing.md) before submitting Pull Requests.

@@ -267,6 +267,10 @@ export class FilesService extends ItemsService<File> {
 	 * Useful for associating metadata with existing file in storage
 	 */
 	override async createOne(data: Partial<File>, opts?: MutationOptions): Promise<PrimaryKey> {
+		if (this.accountability?.tenant) {
+			data.tenant_id = this.accountability.tenant;
+		}
+
 		if (!data.type) {
 			throw new InvalidPayloadError({ reason: `"type" is required` });
 		}
@@ -305,6 +309,11 @@ export class FilesService extends ItemsService<File> {
 
 	override async readByQuery(query: Query, opts?: QueryOptions | undefined) {
 		const filteredQuery = cloneDeep(query);
+
+		if (this.accountability?.tenant) {
+			const tenantFilter = { tenant_id: { _eq: this.accountability.tenant } };
+			filteredQuery.filter = filteredQuery.filter ? { _and: [filteredQuery.filter, tenantFilter] } : tenantFilter;
+		}
 
 		if (RESUMABLE_UPLOADS.ENABLED === true) {
 			const filterPartialUploads = { tus_id: { _null: true } };

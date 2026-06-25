@@ -220,6 +220,12 @@ export const createExpressLogger = () => {
 	return pinoHttp({
 		logger: pino(mergedHttpOptions, pino.multistream(streams)),
 		...httpLoggerEnvConfig,
+		customProps: function (req, _res) {
+			return {
+				// @ts-ignore
+				tenant: req.accountability?.tenant,
+			};
+		},
 		serializers: {
 			req(request: Request) {
 				const output = stdSerializers.req(request);

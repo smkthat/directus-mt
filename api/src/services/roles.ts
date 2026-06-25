@@ -18,6 +18,33 @@ export class RolesService extends ItemsService {
 	// users, as the role of a user is actually updated in the UsersService on the user, which will make sure to
 	// initiate a user integrity check if necessary. Same goes for role nesting check as well as cache clearing.
 
+	override async createOne(data: Partial<Item>, opts?: MutationOptions): Promise<PrimaryKey> {
+		if (this.accountability?.tenant) {
+			data.tenant_id = this.accountability.tenant;
+		}
+
+		return await super.createOne(data, opts);
+	}
+
+	override async readByQuery(query: Query, opts?: MutationOptions): Promise<Item[]> {
+		if (this.accountability?.tenant) {
+			query.filter = {
+				_or: [
+					{
+						...query.filter,
+						tenant_id: { _eq: this.accountability.tenant },
+					},
+					{
+						...query.filter,
+						tenant_id: { _null: true },
+					},
+				],
+			};
+		}
+
+		return await super.readByQuery(query, opts);
+	}
+
 	override async updateMany(
 		keys: PrimaryKey[],
 		data: Partial<Item>,

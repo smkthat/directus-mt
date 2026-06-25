@@ -1,10 +1,7 @@
-import { asyncErrorHandler } from '../middleware/async-error-handler.js';
-import { permissions } from '../middleware/permissions.js';
 import { respond } from '../middleware/respond.js';
-import { sanitizeQuery } from '../middleware/sanitize-query.js';
-import { validate } from '../middleware/validate.js';
+import sanitizeQuery from '../middleware/sanitize-query.js';
 import { ItemsService } from '../services/items.js';
-import { Action } from '@directus/constants';
+import asyncHandler from '../utils/async-handler.js';
 import { ForbiddenException } from '@directus/errors';
 import { Router } from 'express';
 
@@ -23,10 +20,8 @@ router.use(saasAdminOnly);
 
 router.get(
 	'/',
-	permissions('tenants', Action.READ),
-	validate,
 	sanitizeQuery,
-	asyncErrorHandler(async (req, res, next) => {
+	asyncHandler(async (req, res, next) => {
 		const service = new ItemsService('tenants', { schema: req.schema, accountability: req.accountability });
 		const result = await service.readByQuery(req.sanitizedQuery);
 		res.locals.payload = { data: result };
@@ -37,10 +32,8 @@ router.get(
 
 router.post(
 	'/',
-	permissions('tenants', Action.CREATE),
-	validate,
 	sanitizeQuery,
-	asyncErrorHandler(async (req, res, next) => {
+	asyncHandler(async (req, res, next) => {
 		const service = new ItemsService('tenants', { schema: req.schema, accountability: req.accountability });
 		const result = await service.createOne(req.body);
 		res.locals.payload = { data: result };
@@ -51,10 +44,8 @@ router.post(
 
 router.get(
 	'/:pk',
-	permissions('tenants', Action.READ),
-	validate,
 	sanitizeQuery,
-	asyncErrorHandler(async (req, res, next) => {
+	asyncHandler(async (req, res, next) => {
 		const service = new ItemsService('tenants', { schema: req.schema, accountability: req.accountability });
 		const result = await service.readOne(req.params.pk, req.sanitizedQuery);
 		res.locals.payload = { data: result };
@@ -65,10 +56,8 @@ router.get(
 
 router.patch(
 	'/:pk',
-	permissions('tenants', Action.UPDATE),
-	validate,
 	sanitizeQuery,
-	asyncErrorHandler(async (req, res, next) => {
+	asyncHandler(async (req, res, next) => {
 		const service = new ItemsService('tenants', { schema: req.schema, accountability: req.accountability });
 		const result = await service.updateOne(req.params.pk, req.body);
 		res.locals.payload = { data: result };
@@ -79,9 +68,7 @@ router.patch(
 
 router.delete(
 	'/:pk',
-	permissions('tenants', Action.DELETE),
-	validate,
-	asyncErrorHandler(async (req, res, next) => {
+	asyncHandler(async (req, res, next) => {
 		// This maps to the soft-delete logic defined in the spec
 		const service = new ItemsService('tenants', { schema: req.schema, accountability: req.accountability });
 		await service.updateOne(req.params.pk, { status: 'inactive' });
